@@ -1,0 +1,12 @@
+# What `gcloud builds submit` uploads as the build context.
+#
+# This file matters more than it looks. Without a .gcloudignore, gcloud falls
+# back to .gitignore -- and anything git ignores would silently never reach the
+# build. The adapter in model/ is not gitignored today, but relying on that is
+# exactly the kind of thing that breaks a deploy at 2am.
+.git/
+.gitignore
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
