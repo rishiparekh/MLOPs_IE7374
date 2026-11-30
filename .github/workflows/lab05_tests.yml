@@ -1,0 +1,49 @@
+name: Lab 05 - Ticket Triage API Tests
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "Lab_05/**"
+      - ".github/workflows/lab05_tests.yml"
+  pull_request:
+    paths:
+      - "Lab_05/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab_05
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      # requirements-serve.txt, not requirements.txt: this skips pandas and
+      # streamlit, which only train.py and the UI need. torch and transformers
+      # are not optional even though the fast tests stub the model out --
+      # main.py imports predict, which imports both at module level. The +cpu
+      # pin keeps that to a ~200 MB wheel instead of the CUDA build.
+      - name: Install dependencies
+        run: python -m pip install -r requirements-serve.txt pytest==8.3.4
+
+      # -m "not slow" skips tests/test_predict.py, which loads the real 135M
+      # base model. Running it here would pull 270 MB from the Hugging Face hub
+      # on every push to test something Lab_04 already established.
+      - name: Run tests
+        run: python -m pytest tests -q -m "not slow" --junitxml=lab05-report.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab05-test-results
+          path: Lab_05/lab05-report.xml

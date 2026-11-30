@@ -1,0 +1,13 @@
+# Read inside the Linux container; a CRLF checkout on Windows breaks the shell
+# line of the CMD and the pip invocation.
+Dockerfile              text eol=lf
+requirements.txt        text eol=lf
+requirements-serve.txt  text eol=lf
+.dockerignore           text eol=lf
+.gcloudignore           text eol=lf
+
+# Run by the container's Python, and diffed as text.
+*.py                    text eol=lf
+
+# The LoRA adapter is a torch pickle. Never touch its bytes.
+*.pt                    binary

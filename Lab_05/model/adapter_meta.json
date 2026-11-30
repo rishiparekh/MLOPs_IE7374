@@ -1,0 +1,26 @@
+{
+  "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "adapter_file": "lora_r8.pt",
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "rank": 8,
+  "alpha": 16,
+  "labels": [
+    "account_access",
+    "network",
+    "hardware",
+    "software",
+    "email"
+  ],
+  "n_per_class": 20,
+  "epochs": 5,
+  "lr": 0.001,
+  "seed": 0,
+  "test_accuracy": 0.93,
+  "final_train_loss": 0.0021,
+  "adapter_mb": 3.76
+}

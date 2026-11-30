@@ -1,0 +1,10 @@
+# Keep the build context (and so the image) to what serving needs.
+tests/
+streamlit_app.py
+src/train.py
+src/test_api.py
+requirements.txt
+README.md
+__pycache__/
+*.pyc
+.pytest_cache/
