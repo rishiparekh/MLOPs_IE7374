@@ -1,0 +1,11 @@
+{
+  "labels": [
+    "account_access",
+    "network",
+    "hardware",
+    "software",
+    "email"
+  ],
+  "test_accuracy": 0.73,
+  "n_train": 100
+}

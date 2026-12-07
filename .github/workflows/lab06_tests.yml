@@ -1,0 +1,37 @@
+name: Lab 06 - FastAPI Ticket API Tests
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "Lab_06/**"
+      - "Lab_04/data/tickets.csv"
+      - ".github/workflows/lab06_tests.yml"
+  pull_request:
+    paths:
+      - "Lab_06/**"
+      - "Lab_04/data/tickets.csv"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Lab_06
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: Lab_06/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests -q
